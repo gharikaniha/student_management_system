@@ -2,18 +2,28 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Container, Grid, Box, Button } from '@mui/material';
 import styled from 'styled-components';
-import Students from "../assets/students.svg";
-import { LightPurpleButton } from '../components/buttonStyles';
+import StudentsImage from '../assets/image.png'; // imported from src/assets
 
 const Homepage = () => {
     return (
         <StyledContainer>
-            <Grid container spacing={0}>
-                <Grid item xs={12} md={6}>
-                    <img src={Students} alt="students" style={{ width: '100%' }} />
+            <Grid container spacing={2} alignItems="center">
+                {/* Left image column */}
+                <Grid item xs={12} md={5}>
+                    <img
+                        src={StudentsImage}
+                        alt="students"
+                        style={{
+                            width: '100%',
+                            maxHeight: '80vh',
+                            objectFit: 'contain',
+                        }}
+                    />
                 </Grid>
-                <Grid item xs={12} md={6}>
-                    <StyledPaper elevation={3}>
+
+                {/* Right content column */}
+                <Grid item xs={12} md={7}>
+                    <StyledPaper>
                         <StyledTitle>
                             Welcome to
                             <br />
@@ -28,20 +38,18 @@ const Homepage = () => {
                         </StyledText>
                         <StyledBox>
                             <StyledLink to="/choose">
-                                <LightPurpleButton variant="contained" fullWidth>
+                                <PrimaryButton variant="contained" fullWidth>
                                     Login
-                                </LightPurpleButton>
+                                </PrimaryButton>
                             </StyledLink>
                             <StyledLink to="/chooseasguest">
-                                <Button variant="outlined" fullWidth
-                                    sx={{ mt: 2, mb: 3, color: "#7f56da", borderColor: "#7f56da" }}
-                                >
+                                <SecondaryButton variant="outlined" fullWidth>
                                     Login as Guest
-                                </Button>
+                                </SecondaryButton>
                             </StyledLink>
                             <StyledText>
                                 Don't have an account?{' '}
-                                <Link to="/Adminregister" style={{color:"#550080"}}>
+                                <Link to="/Adminregister" style={{ color: "#0d1b2a" }}>
                                     Sign up
                                 </Link>
                             </StyledText>
@@ -55,45 +63,66 @@ const Homepage = () => {
 
 export default Homepage;
 
+// ---------------- Styled Components ----------------
+
 const StyledContainer = styled(Container)`
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  padding: 24px;
+  background-color: #e8f0fb; /* light greyish blue */
 `;
 
 const StyledPaper = styled.div`
   padding: 24px;
-  height: 100vh;
+  background-color: #ffffff; /* white card background */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 `;
 
 const StyledBox = styled(Box)`
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content:center;
-  gap: 16px;
-  padding: 24px;
+  justify-content: center;
+  gap: 12px; /* smaller gap to fit everything */
+  padding: 16px;
 `;
 
 const StyledTitle = styled.h1`
-  font-size: 3rem;
-  color: #252525;
-  /* font-family: "Manrope"; */
+  font-size: 2.5rem; /* slightly smaller to fit better */
+  color: #0d1b2a; /* dark blue / blackish */
   font-weight: bold;
-  padding-top: 0;
   letter-spacing: normal;
-  line-height: normal;
+  line-height: 1.2;
+  margin-bottom: 16px;
 `;
 
 const StyledText = styled.p`
-  /* color: #550080; */
-  margin-top: 30px;
-  margin-bottom: 30px; 
-  letter-spacing: normal;
-  line-height: normal;
+  color: #1b263b; /* medium-dark blue/grey */
+  margin-top: 16px;
+  margin-bottom: 16px;
+  line-height: 1.4;
+  text-align: center;
 `;
 
 const StyledLink = styled(Link)`
   text-decoration: none;
+`;
+
+const PrimaryButton = styled(Button)`
+  background-color: #1b3b6f; /* deep blue */
+  color: #ffffff;
+  &:hover {
+    background-color: #162a4f; /* darker blue on hover */
+  }
+`;
+
+const SecondaryButton = styled(Button)`
+  border-color: #1b3b6f; /* deep blue border */
+  color: #1b3b6f;
+  &:hover {
+    background-color: #dbe9fb; /* light blue hover */
+  }
 `;
